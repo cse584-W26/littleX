@@ -1,0 +1,16 @@
+# Neo4j topology baseline (natural mode, indexed Profile + typed [:POST] traversal).
+# CSV is mergeable with bench_evaluation.py output via (fan_out,n_tweets,n_channels) keys.
+# dbHits is logical I/O reported by Neo4j PROFILE; latency is wall clock.
+
+fan_out,n_tweets,n_channels,selectivity_pct,neo4j_median_ms,neo4j_mean_ms,neo4j_min_ms,neo4j_db_hits,row_count,server_available_median_ms,server_consumed_median_ms,server_total_median_ms
+200,100,100,50.0,15.115,17.159,13.343,905,100,1.0,6.0,7.0
+200,40,160,20.0,11.145,11.572,9.228,365,40,1.0,1.0,2.0
+200,20,180,10.0,6.687,7.303,6.035,185,20,1.0,0.0,1.0
+200,10,190,5.0,5.181,5.266,5.048,95,10,1.0,0.0,1.0
+200,4,196,2.0,4.554,4.55,4.263,41,4,1.0,1.0,2.0
+50,3,47,6.0,4.403,4.374,4.213,77,3,1.0,0.0,1.0
+100,5,95,5.0,4.342,4.421,4.323,50,5,1.0,0.0,1.0
+400,20,380,5.0,5.593,5.65,5.554,185,20,1.0,1.0,2.0
+500,5,495,1.0,3.977,3.939,3.752,50,5,0.0,1.0,1.0
+500,25,475,5.0,5.569,5.641,5.296,230,25,1.0,1.0,2.0
+500,50,450,10.0,5.842,5.844,5.555,455,50,1.0,1.0,2.0

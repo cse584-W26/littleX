@@ -1,0 +1,134 @@
+# Neo4j single-instance deployment for benchmark fairness.
+#
+# This deploys Neo4j into the SAME Kubernetes namespace where jac-scale runs
+# (default: `default`, matching littleX_FULLSTACK/deploy.sh) so that:
+#
+#   benchmark host -> kubectl port-forward -> svc/neo4j -> neo4j pod
+#
+# uses the SAME network topology as the existing jac-scale benchmark loop:
+#
+#   benchmark host -> kubectl port-forward -> svc/jaseci-service -> jaseci pod
+#                                                  |
+#                                                  v
+#                                          svc/mongo + svc/redis
+#
+# Both backends now pay one CNI hop and one port-forward hop. This is the
+# "Option 1" fix for the benchmark fairness analysis: instead of comparing
+# K8s jac-scale against local Docker Neo4j (which biases against Jac by
+# ~2-10x on small ops because of network round-trips Jac pays and Neo4j
+# does not), we put Neo4j in the same cluster.
+#
+# Storage: emptyDir (ephemeral). Each benchmark run wipes the DB anyway via
+# schema.reset_database(), so persistence between runs is not needed and we
+# avoid the noise of a slow PVC provisioner.
+#
+# Auth: disabled (NEO4J_AUTH=none). The Neo4j service is only reachable
+# inside the cluster and via local port-forward; no external exposure.
+#
+# Apply with:   ./deploy_neo4j_k8s.sh
+# Tear down:    ./teardown_neo4j_k8s.sh
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: neo4j
+  labels:
+    app: neo4j-bench
+spec:
+  type: ClusterIP
+  selector:
+    app: neo4j-bench
+  ports:
+    - name: bolt
+      port: 7687
+      targetPort: 7687
+    - name: http
+      port: 7474
+      targetPort: 7474
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: neo4j-bench
+  labels:
+    app: neo4j-bench
+spec:
+  replicas: 1
+  strategy:
+    # Recreate (not RollingUpdate) so we never have two pods racing on
+    # ephemeral storage during a benchmark.
+    type: Recreate
+  selector:
+    matchLabels:
+      app: neo4j-bench
+  template:
+    metadata:
+      labels:
+        app: neo4j-bench
+    spec:
+      # Disable Kubernetes service-link env vars. With a Service named
+      # "neo4j" in the same namespace, K8s would inject NEO4J_PORT,
+      # NEO4J_PORT_7687_TCP_PORT, NEO4J_SERVICE_HOST, etc into the pod.
+      # The Neo4j Docker entrypoint treats every NEO4J_* env var as a
+      # config setting (NEO4J_FOO_BAR -> foo.bar), so those auto-injected
+      # vars become invalid Neo4j config keys like "port.7687.tcp.port"
+      # and the container crash-loops on strict config validation.
+      # Disabling service links here is the clean fix — we connect via
+      # ClusterIP DNS, not via service-link env vars, so we lose nothing.
+      enableServiceLinks: false
+      containers:
+        - name: neo4j
+          image: neo4j:5-community
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: NEO4J_AUTH
+              value: "none"
+            # Tune memory to be predictable. The Community Edition default
+            # auto-sizing varies by host RAM and adds noise across runs.
+            - name: NEO4J_server_memory_heap_initial__size
+              value: "1G"
+            - name: NEO4J_server_memory_heap_max__size
+              value: "1G"
+            - name: NEO4J_server_memory_pagecache_size
+              value: "1G"
+            # Accept the bolt connector on all interfaces inside the pod.
+            - name: NEO4J_server_default__listen__address
+              value: "0.0.0.0"
+          ports:
+            - name: bolt
+              containerPort: 7687
+            - name: http
+              containerPort: 7474
+          # Generous probe timing — Neo4j 5 takes ~10-20s to come up.
+          readinessProbe:
+            tcpSocket:
+              port: 7687
+            initialDelaySeconds: 15
+            periodSeconds: 5
+            failureThreshold: 12
+          livenessProbe:
+            tcpSocket:
+              port: 7687
+            initialDelaySeconds: 60
+            periodSeconds: 30
+          resources:
+            # Match what a typical jaseci pod gets so the two backends are
+            # scheduled on comparable nodes. Adjust if your cluster nodes
+            # are smaller; the point is parity with jac-scale, not absolute
+            # numbers.
+            requests:
+              cpu: "500m"
+              memory: "2Gi"
+            limits:
+              cpu: "2000m"
+              memory: "4Gi"
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: logs
+              mountPath: /logs
+      volumes:
+        - name: data
+          emptyDir: {}
+        - name: logs
+          emptyDir: {}

@@ -1,0 +1,10 @@
+operation,scale,n,median_ms,mean_ms,min_ms,max_ms
+follow_user,50 users,50,38.5,38.4,38.1,38.5
+follow_user,200 users,200,168.3,168.4,166.8,170.2
+follow_user,500 users,500,504.2,521.1,500.6,558.6
+like_tweet,50 users (250 tweets),250,662.1,661.9,659.3,664.3
+like_tweet,200 users (1000 tweets),1000,1238.8,1238.2,1235.9,1240.1
+like_tweet,500 users (2500 tweets),2500,2735.4,2736.7,2691.2,2783.5
+delete_tweet,50 tweets,50,2726.1,2727.6,2721.0,2735.6
+delete_tweet,200 tweets,200,2831.2,2823.9,2774.0,2866.5
+delete_tweet,500 tweets,500,3041.4,3044.6,3029.5,3062.9

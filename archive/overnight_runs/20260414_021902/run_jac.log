@@ -1,0 +1,212 @@
+[02:29:22] 
+[02:29:22] ================================================================
+[02:29:22]   Jac-only rerun  —  out: /home/savini98/repos/littleX/overnight_runs/20260414_021902
+[02:29:22] ================================================================
+[02:29:22] 
+[02:29:22] ================================================================
+[02:29:22]   Baseline: Jac (filter_pushdown) — jaseci branch 'filter_pushdown'
+[02:29:22] ================================================================
+[02:29:23] Teardown: kubectl delete all --all (namespace default)
+pod "jaseci-6b85ddf489-qwz8w" deleted
+pod "jaseci-code-server-5fccc4665-mp7b9" deleted
+pod "jaseci-ingress-nginx-58b678fd76-x94ns" deleted
+pod "jaseci-mongodb-0" deleted
+pod "jaseci-redis-764d96f965-lr95h" deleted
+service "jaseci-code-server" deleted
+service "jaseci-ingress-nginx-service" deleted
+service "jaseci-mongodb-service" deleted
+service "jaseci-redis-service" deleted
+service "jaseci-service" deleted
+service "kubernetes" deleted
+deployment.apps "jaseci" deleted
+deployment.apps "jaseci-code-server" deleted
+deployment.apps "jaseci-ingress-nginx" deleted
+deployment.apps "jaseci-redis" deleted
+statefulset.apps "jaseci-mongodb" deleted
+horizontalpodautoscaler.autoscaling "jaseci-hpa" deleted
+persistentvolumeclaim "jaseci-code-pvc" deleted
+persistentvolumeclaim "jaseci-mongo-data-jaseci-mongodb-0" deleted
+configmap "jaseci-nginx-configuration" deleted
+configmap "jaseci-redis-config" deleted
+configmap "kube-root-ca.crt" deleted
+secret "jaseci-mongodb-secret" deleted
+secret "jaseci-redis-secret" deleted
+[02:30:03] Setting jaseci_branch = "filter_pushdown" in jac.toml
+[02:30:03] Deploying FULLSTACK on branch filter_pushdown...
+Checking for existing deployment...
+No existing deployment found. Starting littleX (backend only)...
+Waiting for jaseci pod to appear...
+Installing Jaseci packages from repository (experimental mode)...
+INFO - Generated Redis config: maxmemory=200mb, policy=allkeys-lru, samples=5, no TTL, keyspace_events=disabled
+INFO - Prepared Redis deployment: jaseci-redis (connection: redis://jaseci-redis-service:6379/0, config hash: 914a2fdd)
+Pod found. Waiting for it to become Ready...
+pod/jaseci-d8f8588b8-r254w condition met
+
+Deployment ready!
+NAME                                    READY   STATUS    RESTARTS   AGE
+jaseci-code-server-5fccc4665-vfgdg      1/1     Running   0          2m25s
+jaseci-d8f8588b8-r254w                  1/1     Running   0          2m20s
+jaseci-ingress-nginx-58b678fd76-qqsfs   1/1     Running   0          2m20s
+jaseci-mongodb-0                        1/1     Running   0          2m20s
+jaseci-redis-764d96f965-q8vxq           1/1     Running   0          2m20s
+
+Setting up port-forward on localhost:8080...
+Forwarding from 127.0.0.1:8080 -> 8000
+Forwarding from [::1]:8080 -> 8000
+Handling connection for 8080
+[02:33:10] Benchmark -> http://localhost:8080  prefix=/walker  auth=jwt
+Handling connection for 8080
+Handling connection for 8080
+App is live at http://localhost:8080
+
+SSH tunnel from your local machine:
+  ssh -N -L 8080:localhost:8080 savini98@clarity3
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Own-tweets selectivity sweep  —  url=http://localhost:8080  runs=5
+  endpoint prefix: '/walker', auth: jwt
+
+[1/5] fan_out=200 tweets=4 channels=196 selectivity=2.0%
+  Creating 4 tweets + 196 channels...
+  median=93.457ms  mean=93.044ms  min=90.787ms
+
+[2/5] fan_out=200 tweets=10 channels=190 selectivity=5.0%
+  Creating 10 tweets + 190 channels...
+  median=178.362ms  mean=178.608ms  min=177.740ms
+
+[3/5] fan_out=200 tweets=20 channels=180 selectivity=10.0%
+  Creating 20 tweets + 180 channels...
+  median=270.976ms  mean=270.967ms  min=269.410ms
+
+[4/5] fan_out=200 tweets=40 channels=160 selectivity=20.0%
+  Creating 40 tweets + 160 channels...
+  median=361.204ms  mean=359.130ms  min=354.252ms
+
+[5/5] fan_out=200 tweets=100 channels=100 selectivity=50.0%
+  Creating 100 tweets + 100 channels...
+  median=453.145ms  mean=452.961ms  min=450.416ms
+
+wrote /home/savini98/repos/littleX/overnight_runs/20260414_021902/jac_filter_pushdown/results.csv
+[02:37:04] Benchmark wrote /home/savini98/repos/littleX/overnight_runs/20260414_021902/jac_filter_pushdown/results.csv
+[02:37:04] 
+[02:37:04] ================================================================
+[02:37:04]   Baseline: Jac (naive_sam) — jaseci branch 'topology-index-unleased'
+[02:37:04] ================================================================
+[02:37:04] Teardown: kubectl delete all --all (namespace default)
+pod "jaseci-code-server-5fccc4665-vfgdg" deleted
+pod "jaseci-d8f8588b8-r254w" deleted
+pod "jaseci-ingress-nginx-58b678fd76-qqsfs" deleted
+pod "jaseci-mongodb-0" deleted
+pod "jaseci-redis-764d96f965-q8vxq" deleted
+service "jaseci-code-server" deleted
+service "jaseci-ingress-nginx-service" deleted
+service "jaseci-mongodb-service" deleted
+service "jaseci-redis-service" deleted
+service "jaseci-service" deleted
+service "kubernetes" deleted
+deployment.apps "jaseci" deleted
+deployment.apps "jaseci-code-server" deleted
+deployment.apps "jaseci-ingress-nginx" deleted
+deployment.apps "jaseci-redis" deleted
+statefulset.apps "jaseci-mongodb" deleted
+horizontalpodautoscaler.autoscaling "jaseci-hpa" deleted
+persistentvolumeclaim "jaseci-code-pvc" deleted
+persistentvolumeclaim "jaseci-mongo-data-jaseci-mongodb-0" deleted
+configmap "jaseci-nginx-configuration" deleted
+configmap "jaseci-redis-config" deleted
+configmap "kube-root-ca.crt" deleted
+secret "jaseci-mongodb-secret" deleted
+secret "jaseci-redis-secret" deleted
+[02:37:46] Setting jaseci_branch = "topology-index-unleased" in jac.toml
+[02:37:46] Deploying FULLSTACK on branch topology-index-unleased...
+Checking for existing deployment...
+No existing deployment found. Starting littleX (backend only)...
+Waiting for jaseci pod to appear...
+Installing Jaseci packages from repository (experimental mode)...
+INFO - Generated Redis config: maxmemory=200mb, policy=allkeys-lru, samples=5, no TTL, keyspace_events=disabled
+INFO - Prepared Redis deployment: jaseci-redis (connection: redis://jaseci-redis-service:6379/0, config hash: 914a2fdd)
+Pod found. Waiting for it to become Ready...
+pod/jaseci-6f8975c799-zrf52 condition met
+
+Deployment ready!
+NAME                                    READY   STATUS    RESTARTS   AGE
+jaseci-6f8975c799-zrf52                 1/1     Running   0          2m17s
+jaseci-code-server-5fccc4665-6nhjv      1/1     Running   0          2m22s
+jaseci-ingress-nginx-58b678fd76-stg8w   1/1     Running   0          2m17s
+jaseci-mongodb-0                        1/1     Running   0          2m17s
+jaseci-redis-764d96f965-28l2h           1/1     Running   0          2m17s
+
+Setting up port-forward on localhost:8080...
+Forwarding from 127.0.0.1:8080 -> 8000
+Forwarding from [::1]:8080 -> 8000
+Handling connection for 8080
+[02:40:49] Benchmark -> http://localhost:8080  prefix=/walker  auth=jwt
+Handling connection for 8080
+Handling connection for 8080
+App is live at http://localhost:8080
+
+SSH tunnel from your local machine:
+  ssh -N -L 8080:localhost:8080 savini98@clarity3
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Own-tweets selectivity sweep  —  url=http://localhost:8080  runs=5
+  endpoint prefix: '/walker', auth: jwt
+
+[1/5] fan_out=200 tweets=4 channels=196 selectivity=2.0%
+  Creating 4 tweets + 196 channels...
+  median=90.597ms  mean=90.528ms  min=89.599ms
+
+[2/5] fan_out=200 tweets=10 channels=190 selectivity=5.0%
+  Creating 10 tweets + 190 channels...
+  median=178.162ms  mean=178.275ms  min=176.650ms
+
+[3/5] fan_out=200 tweets=20 channels=180 selectivity=10.0%
+  Creating 20 tweets + 180 channels...
+  median=275.011ms  mean=278.881ms  min=271.285ms
+
+[4/5] fan_out=200 tweets=40 channels=160 selectivity=20.0%
+  Creating 40 tweets + 160 channels...
+  median=365.173ms  mean=367.425ms  min=363.902ms
+
+[5/5] fan_out=200 tweets=100 channels=100 selectivity=50.0%
+  Creating 100 tweets + 100 channels...
+  median=485.332ms  mean=486.059ms  min=483.558ms
+
+wrote /home/savini98/repos/littleX/overnight_runs/20260414_021902/jac_naive_sam/results.csv
+[02:44:38] Benchmark wrote /home/savini98/repos/littleX/overnight_runs/20260414_021902/jac_naive_sam/results.csv
+[02:44:38] 
+[02:44:38] ================================================================
+[02:44:38]   Done
+[02:44:38] ================================================================
+[02:44:38] Teardown: kubectl delete all --all (namespace default)
+pod "jaseci-6f8975c799-zrf52" deleted
+pod "jaseci-code-server-5fccc4665-6nhjv" deleted
+pod "jaseci-ingress-nginx-58b678fd76-stg8w" deleted
+pod "jaseci-mongodb-0" deleted
+pod "jaseci-redis-764d96f965-28l2h" deleted
+service "jaseci-code-server" deleted
+service "jaseci-ingress-nginx-service" deleted
+service "jaseci-mongodb-service" deleted
+service "jaseci-redis-service" deleted
+service "jaseci-service" deleted
+service "kubernetes" deleted
+deployment.apps "jaseci" deleted
+deployment.apps "jaseci-code-server" deleted
+deployment.apps "jaseci-ingress-nginx" deleted
+deployment.apps "jaseci-redis" deleted
+replicaset.apps "jaseci-redis-764d96f965" deleted
+statefulset.apps "jaseci-mongodb" deleted
+horizontalpodautoscaler.autoscaling "jaseci-hpa" deleted
+persistentvolumeclaim "jaseci-code-pvc" deleted
+persistentvolumeclaim "jaseci-mongo-data-jaseci-mongodb-0" deleted
+configmap "jaseci-nginx-configuration" deleted
+configmap "jaseci-redis-config" deleted
+configmap "kube-root-ca.crt" deleted
+secret "jaseci-mongodb-secret" deleted
+secret "jaseci-redis-secret" deleted
+[02:45:20]   jac_filter_pushdown: OK
+[02:45:20]   jac_naive_sam: OK

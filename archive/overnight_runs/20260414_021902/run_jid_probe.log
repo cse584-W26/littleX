@@ -1,0 +1,98 @@
+[02:57:47] Waiting for run_jac_optimized.sh to finish...
+[02:58:07] Waiting for run_jac_optimized.sh to finish...
+[02:58:27] Prior run finished. Starting jid-only probe on FP branch...
+[02:58:27] Teardown
+pod "jaseci-6f8975c799-2l44p" deleted
+pod "jaseci-code-server-5fccc4665-pcvxg" deleted
+pod "jaseci-ingress-nginx-58b678fd76-8wch8" deleted
+pod "jaseci-mongodb-0" deleted
+pod "jaseci-redis-764d96f965-n65vh" deleted
+service "jaseci-code-server" deleted
+service "jaseci-ingress-nginx-service" deleted
+service "jaseci-mongodb-service" deleted
+service "jaseci-redis-service" deleted
+service "jaseci-service" deleted
+service "kubernetes" deleted
+deployment.apps "jaseci" deleted
+deployment.apps "jaseci-code-server" deleted
+deployment.apps "jaseci-ingress-nginx" deleted
+deployment.apps "jaseci-redis" deleted
+statefulset.apps "jaseci-mongodb" deleted
+horizontalpodautoscaler.autoscaling "jaseci-hpa" deleted
+persistentvolumeclaim "jaseci-code-pvc" deleted
+persistentvolumeclaim "jaseci-mongo-data-jaseci-mongodb-0" deleted
+configmap "jaseci-nginx-configuration" deleted
+configmap "jaseci-redis-config" deleted
+configmap "kube-root-ca.crt" deleted
+secret "jaseci-mongodb-secret" deleted
+secret "jaseci-redis-secret" deleted
+[02:59:09] Setting branch = filter_pushdown
+[02:59:09] Deploying...
+Checking for existing deployment...
+No existing deployment found. Starting littleX (backend only)...
+Waiting for jaseci pod to appear...
+Installing Jaseci packages from repository (experimental mode)...
+INFO - Generated Redis config: maxmemory=200mb, policy=allkeys-lru, samples=5, no TTL, keyspace_events=disabled
+INFO - Prepared Redis deployment: jaseci-redis (connection: redis://jaseci-redis-service:6379/0, config hash: 914a2fdd)
+Pod found. Waiting for it to become Ready...
+pod/jaseci-d8f8588b8-l94jz condition met
+
+Deployment ready!
+NAME                                    READY   STATUS    RESTARTS   AGE
+jaseci-code-server-5fccc4665-z7wq8      1/1     Running   0          2m20s
+jaseci-d8f8588b8-l94jz                  1/1     Running   0          2m15s
+jaseci-ingress-nginx-58b678fd76-w8z7b   1/1     Running   0          2m15s
+jaseci-mongodb-0                        1/1     Running   0          2m15s
+jaseci-redis-764d96f965-fmk7d           1/1     Running   0          2m15s
+
+Setting up port-forward on localhost:8080...
+Forwarding from 127.0.0.1:8080 -> 8000
+Forwarding from [::1]:8080 -> 8000
+Handling connection for 8080
+[03:02:12] Running jid-only probe...
+Handling connection for 8080
+App is live at http://localhost:8080
+
+SSH tunnel from your local machine:
+  ssh -N -L 8080:localhost:8080 savini98@clarity3
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+[1/5] sel=2.0% tweets=4 channels=196
+  setup: 4 tweets, 196 channels
+  median=91.305 ms  min=89.965 ms
+[2/5] sel=5.0% tweets=10 channels=190
+  setup: 10 tweets, 190 channels
+  median=177.757 ms  min=176.445 ms
+[3/5] sel=10.0% tweets=20 channels=180
+  setup: 20 tweets, 180 channels
+  median=270.284 ms  min=266.571 ms
+[4/5] sel=20.0% tweets=40 channels=160
+  setup: 40 tweets, 160 channels
+  median=360.301 ms  min=357.771 ms
+[5/5] sel=50.0% tweets=100 channels=100
+  setup: 100 tweets, 100 channels
+  median=449.777 ms  min=444.252 ms
+wrote /home/savini98/repos/littleX/overnight_runs/20260414_021902/jac_fp_jid_only/results.csv
+[03:06:34] Probe exit: 0
+[03:06:34] Teardown
+pod "jaseci-code-server-5fccc4665-z7wq8" deleted
+pod "jaseci-d8f8588b8-l94jz" deleted
+pod "jaseci-ingress-nginx-58b678fd76-w8z7b" deleted
+pod "jaseci-mongodb-0" deleted
+pod "jaseci-redis-764d96f965-fmk7d" deleted
+service "jaseci-code-server" deleted
+service "jaseci-ingress-nginx-service" deleted
+service "jaseci-mongodb-service" deleted
+service "jaseci-redis-service" deleted
+service "jaseci-service" deleted
+service "kubernetes" deleted
+deployment.apps "jaseci" deleted
+deployment.apps "jaseci-code-server" deleted
+deployment.apps "jaseci-ingress-nginx" deleted
+deployment.apps "jaseci-redis" deleted
+statefulset.apps "jaseci-mongodb" deleted
+horizontalpodautoscaler.autoscaling "jaseci-hpa" deleted
+[03:07:08] Done

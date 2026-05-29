@@ -1,0 +1,110 @@
+# LittleX Neo4j HTTP wrapper — FastAPI pod next to Neo4j, exposes the
+# same /walker/* endpoints as the SQL baselines over HTTP/JSON so the
+# bench driver hits them with the same code path.
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: littlex-neo4j-http
+  labels:
+    app: littlex-neo4j-http
+spec:
+  type: ClusterIP
+  selector:
+    app: littlex-neo4j-http
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: littlex-neo4j-http
+  labels:
+    app: littlex-neo4j-http
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: littlex-neo4j-http
+  template:
+    metadata:
+      labels:
+        app: littlex-neo4j-http
+        component: fastapi
+    spec:
+      enableServiceLinks: false
+      initContainers:
+        - name: pip-install
+          image: python:3.12-slim
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+              pip install --no-cache-dir --target=/deps -r /code/requirements.txt
+              echo "deps installed"
+              ls /deps | head -20
+          volumeMounts:
+            - name: src
+              mountPath: /code
+            - name: deps
+              mountPath: /deps
+      containers:
+        - name: fastapi
+          image: python:3.12-slim
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+              export PYTHONPATH="/deps:/code"
+              export PATH="/deps/bin:$PATH"
+              cd /code
+              exec python -m uvicorn src.main:app --host 0.0.0.0 --port 8000
+          env:
+            - name: NEO4J_URI
+              value: "bolt://neo4j:7687"
+            - name: NEO4J_USER
+              value: "neo4j"
+            - name: NEO4J_PASSWORD
+              value: "neo4j_password"
+            - name: PYTHONUNBUFFERED
+              value: "1"
+          ports:
+            - name: http
+              containerPort: 8000
+          readinessProbe:
+            tcpSocket:
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 3
+            failureThreshold: 40
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          volumeMounts:
+            - name: src
+              mountPath: /code
+            - name: deps
+              mountPath: /deps
+      volumes:
+        - name: src
+          configMap:
+            name: littlex-neo4j-http-src
+            items:
+              - key: requirements.txt
+                path: requirements.txt
+              - key: src_main.py
+                path: src/main.py
+              - key: src_init.py
+                path: src/__init__.py
+        - name: deps
+          emptyDir: {}

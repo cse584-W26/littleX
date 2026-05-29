@@ -1,0 +1,8 @@
+query,description,median_ms,mean_ms,min_ms,max_ms,avg_result_count,total_tweets,selectivity_pct
+(none),No filter (baseline),191.0,190.1,177.0,209.9,310,300,103.3
+tweet,"Common (""tweet"" — matches all)",178.0,178.0,175.8,180.2,310,300,103.3
+#common,Common hashtag (~50%),175.2,175.3,174.6,176.3,160,300,53.3
+#moderate,Moderate hashtag (~10%),174.6,175.3,173.3,177.9,40,300,13.3
+#uncommon,Uncommon hashtag (~3%),174.0,174.6,173.7,176.2,9,300,3.0
+#rare,Rare hashtag (~0.5%),174.4,174.0,170.5,175.9,2,300,0.7
+#nonexistent,Nonexistent (0 matches),175.5,175.2,170.5,178.7,0,300,0.0

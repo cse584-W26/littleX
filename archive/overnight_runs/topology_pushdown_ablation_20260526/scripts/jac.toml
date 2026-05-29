@@ -1,0 +1,15 @@
+[project]
+name = "ablation-bench"
+version = "1.0.0"
+description = "LittleX-shaped workload for jaclang topology/pushdown ablation study"
+entry-point = "bench_app.jac"
+
+[run]
+topology_index = true
+
+[plugins.scale.database]
+mongodb_uri = "mongodb://localhost:27017"
+
+[plugins.scale.server]
+host = "127.0.0.1"
+port = 8765

@@ -1,0 +1,6 @@
+scenario,write_mean_ms,write_median_ms,read_mean_ms,read_median_ms,visibility_pct
+S1: Self write-read (warm),13.3,13.3,12.6,12.6,100.0
+S2: Self write-read (cold),8.0,6.5,8.6,8.5,100.0
+S3: Cross-user write-read (warm),8.3,8.3,7.8,7.6,100.0
+S4: Cross-user write-read (cold),10.0,9.8,14.0,14.0,100.0
+S5: Follow-then-read,10.3,8.3,14.7,14.6,0

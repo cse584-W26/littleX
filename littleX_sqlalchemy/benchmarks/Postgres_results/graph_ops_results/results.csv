@@ -1,0 +1,5 @@
+operation,parameter,n,median_ms,mean_ms
+get_profile,50 followers,50,17.2,17.3
+get_profile,200 followers,200,18.4,22.9
+get_profile,500 followers,500,19.9,22.8
+delete_tweet,50 tweets,50,3.4,3.5

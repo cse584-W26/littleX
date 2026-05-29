@@ -1,0 +1,8 @@
+query,description,median_ms,mean_ms,avg_result_count,total_tweets
+(none),No filter (baseline),25.7,27.2,510,500
+tweet,"Common (""tweet"")",26.6,29.9,510,500
+#common,Common hashtag (~50%),19.1,19.1,260,500
+#moderate,Moderate hashtag (~10%),11.6,13.5,60,500
+#uncommon,Uncommon hashtag (~3%),8.9,8.9,15,500
+#rare,Rare hashtag (~0.5%),8.2,8.2,3,500
+#nonexistent,Nonexistent (0 matches),6.7,6.8,0,500

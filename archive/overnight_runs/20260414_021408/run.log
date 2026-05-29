@@ -1,0 +1,642 @@
+[02:14:08] 
+[02:14:08] ================================================================
+[02:14:08]   Overnight selectivity sweep starting  —  out: /home/savini98/repos/littleX/overnight_runs/20260414_021408
+[02:14:08] ================================================================
+[02:14:08] 
+[02:14:08] ================================================================
+[02:14:08]   Baseline: PG hand-tuned
+[02:14:08] ================================================================
+[02:14:08] Teardown: kubectl delete all --all (namespace default)
+service "kubernetes" deleted
+No resources found
+configmap "kube-root-ca.crt" deleted
+No resources found
+[02:14:14] Deploying PG hand-tuned...
+Checking for existing littleX_handtuned deployment...
+Creating source ConfigMap 'littlex-handtuned-src' from local files...
+configmap/littlex-handtuned-src created
+Applying /home/savini98/repos/littleX/littleX_postgres_handtuned/k8s/manifest.yaml to namespace 'default'...
+configmap/littlex-handtuned-pg-conf created
+service/littlex-handtuned-postgres created
+statefulset.apps/littlex-handtuned-postgres created
+service/littlex-handtuned created
+deployment.apps/littlex-handtuned created
+Waiting for postgres pod to become Ready...
+pod/littlex-handtuned-postgres-0 condition met
+Waiting for flask pod to become Ready (initContainer pip-install can take ~30s)...
+pod/littlex-handtuned-b6454d685-hvwhs condition met
+
+Deployment ready!
+NAME                                READY   STATUS    RESTARTS   AGE
+littlex-handtuned-b6454d685-hvwhs   1/1     Running   0          15s
+littlex-handtuned-postgres-0        1/1     Running   0          15s
+
+Setting up port-forward on localhost:8080...
+Forwarding from 127.0.0.1:8080 -> 8000
+Forwarding from [::1]:8080 -> 8000
+Flask is reachable at http://localhost:8080
+
+Network path (matches jac-scale, SQLAlchemy, Neo4j):
+  bench host -> kubectl port-forward -> svc/littlex-handtuned -> flask pod
+                                                                  |
+                                                                  v
+                                                          svc/littlex-handtuned-postgres -> postgres pod
+
+Run benchmarks against http://localhost:8080, e.g.:
+  cd ../littleX-benchmarks
+  python bench_filter_pushdown.py -u http://localhost:8080 -r 10
+  python bench_evaluation.py      -u http://localhost:8080 -r 10
+Handling connection for 8080
+[02:14:31] Benchmark -> http://localhost:8080  prefix=  auth=bearer-username
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Own-tweets selectivity sweep  —  url=http://localhost:8080  runs=5
+  endpoint prefix: '', auth: bearer-username
+
+[1/5] fan_out=200 tweets=4 channels=196 selectivity=2.0%
+  Creating 4 tweets + 196 channels...
+Traceback (most recent call last):
+  File "/home/savini98/repos/littleX/littleX-benchmarks/bench_own_tweets_selectivity.py", line 162, in <module>
+    main()
+    ~~~~^^
+  File "/home/savini98/repos/littleX/littleX-benchmarks/bench_own_tweets_selectivity.py", line 145, in main
+    row = run_one_config(args.url, args.endpoint_prefix, args.auth_scheme,
+                         idx, fan_out, n_tweets, n_channels, args.runs)
+  File "/home/savini98/repos/littleX/littleX-benchmarks/bench_own_tweets_selectivity.py", line 119, in run_one_config
+    r.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/savini98/miniconda3/envs/db-main/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: NOT FOUND for url: http://localhost:8080/load_own_tweets
+[02:14:32] BENCH FAILED (exit 1) — continuing with next baseline
+[02:14:32] 
+[02:14:32] ================================================================
+[02:14:32]   Baseline: SQLAlchemy pure
+[02:14:32] ================================================================
+[02:14:32] Teardown: kubectl delete all --all (namespace default)
+pod "littlex-handtuned-b6454d685-hvwhs" deleted
+pod "littlex-handtuned-postgres-0" deleted
+service "kubernetes" deleted
+service "littlex-handtuned" deleted
+service "littlex-handtuned-postgres" deleted
+deployment.apps "littlex-handtuned" deleted
+statefulset.apps "littlex-handtuned-postgres" deleted
+No resources found
+configmap "kube-root-ca.crt" deleted
+configmap "littlex-handtuned-pg-conf" deleted
+configmap "littlex-handtuned-src" deleted
+No resources found
+[02:15:10] Deploying SQLAlchemy pure...
+Checking for existing littleX_sqlalchemy deployment...
+Creating source ConfigMap 'littlex-sqlalchemy-src' from local files...
+configmap/littlex-sqlalchemy-src created
+Applying /home/savini98/repos/littleX/littleX_sqlalchemy/k8s/manifest.yaml to namespace 'default'...
+service/littlex-postgres created
+statefulset.apps/littlex-postgres created
+service/littlex-sqlalchemy created
+deployment.apps/littlex-sqlalchemy created
+Waiting for postgres pod to become Ready...
+pod/littlex-postgres-0 condition met
+Waiting for flask pod to become Ready (initContainer pip-install can take ~30s)...
+pod/littlex-sqlalchemy-858c55fb68-vq27p condition met
+
+Deployment ready!
+NAME                                  READY   STATUS    RESTARTS   AGE
+littlex-postgres-0                    1/1     Running   0          16s
+littlex-sqlalchemy-858c55fb68-vq27p   1/1     Running   0          16s
+
+Setting up port-forward on localhost:8080...
+Forwarding from 127.0.0.1:8080 -> 8000
+Forwarding from [::1]:8080 -> 8000
+Flask is reachable at http://localhost:8080
+
+Network path (matches jac-scale):
+  bench host -> kubectl port-forward -> svc/littlex-sqlalchemy -> flask pod
+                                                                  |
+                                                                  v
+                                                          svc/littlex-postgres -> postgres pod
+
+Run benchmarks against http://localhost:8080, e.g.:
+  cd ../littleX-benchmarks
+  python bench_filter_pushdown.py -u http://localhost:8080 -r 10
+  python bench_evaluation.py      -u http://localhost:8080 -r 10
+Handling connection for 8080
+[02:15:28] Benchmark -> http://localhost:8080  prefix=  auth=bearer-username
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Own-tweets selectivity sweep  —  url=http://localhost:8080  runs=5
+  endpoint prefix: '', auth: bearer-username
+
+[1/5] fan_out=200 tweets=4 channels=196 selectivity=2.0%
+  Creating 4 tweets + 196 channels...
+Traceback (most recent call last):
+  File "/home/savini98/repos/littleX/littleX-benchmarks/bench_own_tweets_selectivity.py", line 162, in <module>
+    main()
+    ~~~~^^
+  File "/home/savini98/repos/littleX/littleX-benchmarks/bench_own_tweets_selectivity.py", line 145, in main
+    row = run_one_config(args.url, args.endpoint_prefix, args.auth_scheme,
+                         idx, fan_out, n_tweets, n_channels, args.runs)
+  File "/home/savini98/repos/littleX/littleX-benchmarks/bench_own_tweets_selectivity.py", line 119, in run_one_config
+    r.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/savini98/miniconda3/envs/db-main/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: NOT FOUND for url: http://localhost:8080/load_own_tweets
+[02:15:29] BENCH FAILED (exit 1) — continuing with next baseline
+[02:15:29] 
+[02:15:29] ================================================================
+[02:15:29]   Baseline: Neo4j HTTP
+[02:15:29] ================================================================
+[02:15:29] Teardown: kubectl delete all --all (namespace default)
+pod "littlex-postgres-0" deleted
+pod "littlex-sqlalchemy-858c55fb68-vq27p" deleted
+service "kubernetes" deleted
+service "littlex-postgres" deleted
+service "littlex-sqlalchemy" deleted
+deployment.apps "littlex-sqlalchemy" deleted
+replicaset.apps "littlex-sqlalchemy-858c55fb68" deleted
+statefulset.apps "littlex-postgres" deleted
+No resources found
+configmap "kube-root-ca.crt" deleted
+configmap "littlex-sqlalchemy-src" deleted
+No resources found
+[02:16:07] Deploying Neo4j HTTP...
+Checking for existing deployment...
+Creating source ConfigMap 'littlex-neo4j-http-src'...
+configmap/littlex-neo4j-http-src created
+Applying /home/savini98/repos/littleX/littleX_neo4j_http/k8s/manifest.yaml...
+service/littlex-neo4j created
+deployment.apps/littlex-neo4j created
+service/littlex-neo4j-http created
+deployment.apps/littlex-neo4j-http created
+Waiting for Neo4j pod...
+pod/littlex-neo4j-55b86f579b-599mz condition met
+Waiting for FastAPI pod (pip-install takes ~30s)...
+pod/littlex-neo4j-http-74c45c89d9-h57gk condition met
+
+NAME                                  READY   STATUS    RESTARTS   AGE
+littlex-neo4j-55b86f579b-599mz        1/1     Running   0          17s
+littlex-neo4j-http-74c45c89d9-h57gk   1/1     Running   0          17s
+
+Port-forward on localhost:8081...
+Forwarding from 127.0.0.1:8081 -> 8000
+Forwarding from [::1]:8081 -> 8000
+FastAPI reachable at http://localhost:8081
+
+Run:
+  cd ../littleX-benchmarks
+  python bench_own_tweets_selectivity.py -u http://localhost:8081 \
+      --endpoint-prefix '' --auth-scheme bearer-username \
+      --output Neo4j_HTTP/own_tweets
+Handling connection for 8081
+[02:16:27] Benchmark -> http://localhost:8081  prefix=  auth=bearer-username
+Handling connection for 8081
+Handling connection for 8081
+Handling connection for 8081
+Handling connection for 8081
+Handling connection for 8081
+Own-tweets selectivity sweep  —  url=http://localhost:8081  runs=5
+  endpoint prefix: '', auth: bearer-username
+
+[1/5] fan_out=200 tweets=4 channels=196 selectivity=2.0%
+  Creating 4 tweets + 196 channels...
+  median=4.063ms  mean=4.161ms  min=3.936ms
+
+[2/5] fan_out=200 tweets=10 channels=190 selectivity=5.0%
+  Creating 10 tweets + 190 channels...
+  median=3.921ms  mean=5.147ms  min=3.880ms
+
+[3/5] fan_out=200 tweets=20 channels=180 selectivity=10.0%
+  Creating 20 tweets + 180 channels...
+  median=5.395ms  mean=13.421ms  min=4.510ms
+
+[4/5] fan_out=200 tweets=40 channels=160 selectivity=20.0%
+  Creating 40 tweets + 160 channels...
+  median=6.362ms  mean=14.785ms  min=6.128ms
+
+[5/5] fan_out=200 tweets=100 channels=100 selectivity=50.0%
+  Creating 100 tweets + 100 channels...
+  median=9.492ms  mean=9.510ms  min=9.339ms
+
+wrote /home/savini98/repos/littleX/overnight_runs/20260414_021408/neo4j_http/results.csv
+[02:16:39] Benchmark wrote /home/savini98/repos/littleX/overnight_runs/20260414_021408/neo4j_http/results.csv
+[02:16:39] 
+[02:16:39] ================================================================
+[02:16:39]   Baseline: Jac (filter_pushdown) — jaseci branch 'filter_pushdown'
+[02:16:39] ================================================================
+[02:16:39] Teardown: kubectl delete all --all (namespace default)
+pod "littlex-neo4j-55b86f579b-599mz" deleted
+pod "littlex-neo4j-http-74c45c89d9-h57gk" deleted
+service "kubernetes" deleted
+service "littlex-neo4j" deleted
+service "littlex-neo4j-http" deleted
+deployment.apps "littlex-neo4j" deleted
+deployment.apps "littlex-neo4j-http" deleted
+No resources found
+configmap "kube-root-ca.crt" deleted
+configmap "littlex-neo4j-http-src" deleted
+No resources found

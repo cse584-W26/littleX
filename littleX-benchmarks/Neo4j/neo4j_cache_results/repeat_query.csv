@@ -1,0 +1,3 @@
+scenario,median_ms,mean_ms
+First query,7.3,7.3
+Repeated queries,4.1,4.3

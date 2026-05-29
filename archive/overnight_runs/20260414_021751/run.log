@@ -1,0 +1,67 @@
+[02:17:51] 
+[02:17:51] ================================================================
+[02:17:51]   Overnight selectivity sweep starting  —  out: /home/savini98/repos/littleX/overnight_runs/20260414_021751
+[02:17:51] ================================================================
+[02:17:51] 
+[02:17:51] ================================================================
+[02:17:51]   Baseline: PG hand-tuned
+[02:17:51] ================================================================
+[02:17:51] Teardown: kubectl delete all --all (namespace default)
+service "kubernetes" deleted
+No resources found
+configmap "kube-root-ca.crt" deleted
+No resources found
+[02:17:57] Deploying PG hand-tuned...
+Checking for existing littleX_handtuned deployment...
+Creating source ConfigMap 'littlex-handtuned-src' from local files...
+configmap/littlex-handtuned-src created
+Applying /home/savini98/repos/littleX/littleX_postgres_handtuned/k8s/manifest.yaml to namespace 'default'...
+configmap/littlex-handtuned-pg-conf created
+service/littlex-handtuned-postgres created
+statefulset.apps/littlex-handtuned-postgres created
+service/littlex-handtuned created
+deployment.apps/littlex-handtuned created
+Waiting for postgres pod to become Ready...
+pod/littlex-handtuned-postgres-0 condition met
+Waiting for flask pod to become Ready (initContainer pip-install can take ~30s)...
+pod/littlex-handtuned-b6454d685-gf2wz condition met
+
+Deployment ready!
+NAME                                READY   STATUS    RESTARTS   AGE
+littlex-handtuned-b6454d685-gf2wz   1/1     Running   0          15s
+littlex-handtuned-postgres-0        1/1     Running   0          15s
+
+Setting up port-forward on localhost:8080...
+Forwarding from 127.0.0.1:8080 -> 8000
+Forwarding from [::1]:8080 -> 8000
+Flask is reachable at http://localhost:8080
+
+Network path (matches jac-scale, SQLAlchemy, Neo4j):
+  bench host -> kubectl port-forward -> svc/littlex-handtuned -> flask pod
+                                                                  |
+                                                                  v
+                                                          svc/littlex-handtuned-postgres -> postgres pod
+
+Run benchmarks against http://localhost:8080, e.g.:
+  cd ../littleX-benchmarks
+  python bench_filter_pushdown.py -u http://localhost:8080 -r 10
+  python bench_evaluation.py      -u http://localhost:8080 -r 10
+Handling connection for 8080
+[02:18:14] Benchmark -> http://localhost:8080  prefix=/walker  auth=bearer-username
+Traceback (most recent call last):
+  File "/home/savini98/repos/littleX/littleX-benchmarks/bench_own_tweets_selectivity.py", line 26, in <module>
+    import requests
+ModuleNotFoundError: No module named 'requests'
+[02:18:14] BENCH FAILED (exit 1) — continuing with next baseline
+[02:18:14] 
+[02:18:14] ================================================================
+[02:18:14]   Baseline: SQLAlchemy pure
+[02:18:14] ================================================================
+[02:18:14] Teardown: kubectl delete all --all (namespace default)
+pod "littlex-handtuned-b6454d685-gf2wz" deleted
+pod "littlex-handtuned-postgres-0" deleted
+service "kubernetes" deleted
+service "littlex-handtuned" deleted
+service "littlex-handtuned-postgres" deleted
+deployment.apps "littlex-handtuned" deleted
+statefulset.apps "littlex-handtuned-postgres" deleted

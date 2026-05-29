@@ -1,0 +1,246 @@
+[03:16:09] 
+[03:16:09] ================================================================
+[03:16:09]   FAIR EVAL — server-timed FP vs Naive on user-written walker
+[03:16:09] ================================================================
+[03:16:09] 
+[03:16:09] ================================================================
+[03:16:09]   Fair eval: Jac filter_pushdown — branch 'filter_pushdown'
+[03:16:09] ================================================================
+[03:16:09] Teardown
+service "kubernetes" deleted
+persistentvolumeclaim "jaseci-code-pvc" deleted
+persistentvolumeclaim "jaseci-mongo-data-jaseci-mongodb-0" deleted
+configmap "jaseci-nginx-configuration" deleted
+configmap "jaseci-redis-config" deleted
+configmap "kube-root-ca.crt" deleted
+secret "jaseci-mongodb-secret" deleted
+secret "jaseci-redis-secret" deleted
+[03:16:18] Setting jaseci_branch = "filter_pushdown"
+[03:16:18] Deploying...
+Checking for existing deployment...
+No existing deployment found. Starting littleX (backend only)...
+Waiting for jaseci pod to appear...
+Installing Jaseci packages from repository (experimental mode)...
+INFO - Generated Redis config: maxmemory=200mb, policy=allkeys-lru, samples=5, no TTL, keyspace_events=disabled
+INFO - Prepared Redis deployment: jaseci-redis (connection: redis://jaseci-redis-service:6379/0, config hash: 914a2fdd)
+Pod found. Waiting for it to become Ready...
+pod/jaseci-d8f8588b8-vssfj condition met
+
+Deployment ready!
+NAME                                    READY   STATUS    RESTARTS   AGE
+jaseci-code-server-5fccc4665-mhf64      1/1     Running   0          2m9s
+jaseci-d8f8588b8-vssfj                  1/1     Running   0          2m4s
+jaseci-ingress-nginx-58b678fd76-2g5fq   1/1     Running   0          2m4s
+jaseci-mongodb-0                        1/1     Running   0          2m4s
+jaseci-redis-764d96f965-5drnf           1/1     Running   0          2m4s
+
+Setting up port-forward on localhost:8080...
+Forwarding from 127.0.0.1:8080 -> 8000
+Forwarding from [::1]:8080 -> 8000
+Handling connection for 8080
+[03:19:09] Bench -> localhost:8080 /walker jwt warmup=20
+Handling connection for 8080
+Handling connection for 8080
+App is live at http://localhost:8080
+
+SSH tunnel from your local machine:
+  ssh -N -L 8080:localhost:8080 savini98@clarity3
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Own-tweets selectivity sweep  —  url=http://localhost:8080  runs=5
+  endpoint prefix: '/walker', auth: jwt
+
+[1/5] fan_out=200 tweets=4 channels=196 selectivity=2.0%
+  Creating 4 tweets + 196 channels...
+  median=90.648ms  mean=93.610ms  min=88.893ms
+
+[2/5] fan_out=200 tweets=10 channels=190 selectivity=5.0%
+  Creating 10 tweets + 190 channels...
+  median=180.137ms  mean=180.212ms  min=179.389ms
+
+[3/5] fan_out=200 tweets=20 channels=180 selectivity=10.0%
+  Creating 20 tweets + 180 channels...
+  median=263.187ms  mean=263.054ms  min=261.664ms
+
+[4/5] fan_out=200 tweets=40 channels=160 selectivity=20.0%
+  Creating 40 tweets + 160 channels...
+  median=354.890ms  mean=355.045ms  min=351.215ms
+
+[5/5] fan_out=200 tweets=100 channels=100 selectivity=50.0%
+  Creating 100 tweets + 100 channels...
+  median=446.692ms  mean=446.075ms  min=438.814ms
+
+wrote /home/savini98/repos/littleX/overnight_runs/20260414_021902/jac_filter_pushdown_fair/results.csv
+[03:23:30] Wrote /home/savini98/repos/littleX/overnight_runs/20260414_021902/jac_filter_pushdown_fair/results.csv
+[03:23:30] 
+[03:23:30] ================================================================
+[03:23:30]   Fair eval: Jac naive_sam — branch 'topology-index-unleased'
+[03:23:30] ================================================================
+[03:23:30] Teardown
+pod "jaseci-code-server-5fccc4665-mhf64" deleted
+pod "jaseci-d8f8588b8-vssfj" deleted
+pod "jaseci-ingress-nginx-58b678fd76-2g5fq" deleted
+pod "jaseci-mongodb-0" deleted
+pod "jaseci-redis-764d96f965-5drnf" deleted
+service "jaseci-code-server" deleted
+service "jaseci-ingress-nginx-service" deleted
+service "jaseci-mongodb-service" deleted
+service "jaseci-redis-service" deleted
+service "jaseci-service" deleted
+service "kubernetes" deleted
+deployment.apps "jaseci" deleted
+deployment.apps "jaseci-code-server" deleted
+deployment.apps "jaseci-ingress-nginx" deleted
+deployment.apps "jaseci-redis" deleted
+statefulset.apps "jaseci-mongodb" deleted
+horizontalpodautoscaler.autoscaling "jaseci-hpa" deleted
+persistentvolumeclaim "jaseci-code-pvc" deleted
+persistentvolumeclaim "jaseci-mongo-data-jaseci-mongodb-0" deleted
+configmap "jaseci-nginx-configuration" deleted
+configmap "jaseci-redis-config" deleted
+configmap "kube-root-ca.crt" deleted
+secret "jaseci-mongodb-secret" deleted
+secret "jaseci-redis-secret" deleted
+[03:24:12] Setting jaseci_branch = "topology-index-unleased"
+[03:24:12] Deploying...
+Checking for existing deployment...
+No existing deployment found. Starting littleX (backend only)...
+Waiting for jaseci pod to appear...
+Installing Jaseci packages from repository (experimental mode)...
+INFO - Generated Redis config: maxmemory=200mb, policy=allkeys-lru, samples=5, no TTL, keyspace_events=disabled
+INFO - Prepared Redis deployment: jaseci-redis (connection: redis://jaseci-redis-service:6379/0, config hash: 914a2fdd)
+Pod found. Waiting for it to become Ready...
+pod/jaseci-6f8975c799-4lf4q condition met
+
+Deployment ready!
+NAME                                    READY   STATUS    RESTARTS   AGE
+jaseci-6f8975c799-4lf4q                 1/1     Running   0          2m12s
+jaseci-code-server-5fccc4665-ljc8t      1/1     Running   0          2m17s
+jaseci-ingress-nginx-58b678fd76-q4ml8   1/1     Running   0          2m12s
+jaseci-mongodb-0                        1/1     Running   0          2m12s
+jaseci-redis-764d96f965-ml5d2           1/1     Running   0          2m12s
+
+Setting up port-forward on localhost:8080...
+Forwarding from 127.0.0.1:8080 -> 8000
+Forwarding from [::1]:8080 -> 8000
+Handling connection for 8080
+App is live at http://localhost:8080
+
+SSH tunnel from your local machine:
+  ssh -N -L 8080:localhost:8080 savini98@clarity3
+Handling connection for 8080
+[03:27:12] Bench -> localhost:8080 /walker jwt warmup=20
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Own-tweets selectivity sweep  —  url=http://localhost:8080  runs=5
+  endpoint prefix: '/walker', auth: jwt
+
+[1/5] fan_out=200 tweets=4 channels=196 selectivity=2.0%
+  Creating 4 tweets + 196 channels...
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "5ad8740f121349b5bdaf01e61fe6f7a8", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "37e00cee60a7452ea4580d3d1ee41c90", "content": "Own-tweets bench 0 tweet 2", "author_username": "OwnTweets_0", "created_at": "2026-04-14T07:27:12.848698Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "d809bb413b08497d92a9b6371220889b", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "37e00cee60a7452ea4580d3d1ee41c90", "content": "Own-tweets bench 0 tweet 2", "author_username": "OwnTweets_0", "created_at": "2026-04-14T07:27:12.848698Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "b95a5dac0a1043748ff0ab6ef84b0421", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "37e00cee60a7452ea4580d3d1ee41c90", "content": "Own-tweets bench 0 tweet 2", "author_username": "OwnTweets_0", "created_at": "2026-04-14T07:27:12.848698Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "4911ae5d25f74eb7b83ae375ca8d6067", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "37e00cee60a7452ea4580d3d1ee41c90", "content": "Own-tweets bench 0 tweet 2", "author_username": "OwnTweets_0", "created_at": "2026-04-14T07:27:12.848698Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "d7833638e9ae4b3ebdc41fa3fa765095", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "37e00cee60a7452ea4580d3d1ee41c90", "content": "Own-tweets bench 0 tweet 2", "author_username": "OwnTweets_0", "created_at": "2026-04-14T07:27:12.848698Z", "likes": [], "comments": []}, {"id": 
+  median=90.794ms  mean=90.580ms  min=89.439ms
+
+[2/5] fan_out=200 tweets=10 channels=190 selectivity=5.0%
+  Creating 10 tweets + 190 channels...
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "3b3b5fa200f145a3a134144c005709e3", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "91b4aedf54a94081bed497051bfee7b0", "content": "Own-tweets bench 1 tweet 4", "author_username": "OwnTweets_1", "created_at": "2026-04-14T07:27:25.742321Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "28735189be214b7798bda078f44de2d9", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "91b4aedf54a94081bed497051bfee7b0", "content": "Own-tweets bench 1 tweet 4", "author_username": "OwnTweets_1", "created_at": "2026-04-14T07:27:25.742321Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "beaeff5c85ed4661b696853710d1f9e8", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "91b4aedf54a94081bed497051bfee7b0", "content": "Own-tweets bench 1 tweet 4", "author_username": "OwnTweets_1", "created_at": "2026-04-14T07:27:25.742321Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "e6a0bb3a3b91407cbdaf073de7a4fc58", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "91b4aedf54a94081bed497051bfee7b0", "content": "Own-tweets bench 1 tweet 4", "author_username": "OwnTweets_1", "created_at": "2026-04-14T07:27:25.742321Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "e4f84e12596047ef89bcf30da0a11b09", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "91b4aedf54a94081bed497051bfee7b0", "content": "Own-tweets bench 1 tweet 4", "author_username": "OwnTweets_1", "created_at": "2026-04-14T07:27:25.742321Z", "likes": [], "comments": []}, {"id": 
+  median=174.146ms  mean=173.877ms  min=172.800ms
+
+[3/5] fan_out=200 tweets=20 channels=180 selectivity=10.0%
+  Creating 20 tweets + 180 channels...
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "3ff05bc8bc224047b208699ff57ca2b7", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "fd7eb0c9c14c40888b810d508c9e9181", "content": "Own-tweets bench 2 tweet 2", "author_username": "OwnTweets_2", "created_at": "2026-04-14T07:27:57.222548Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "4a7cbbd3a7f4477bbc76b5ef07409de2", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "fd7eb0c9c14c40888b810d508c9e9181", "content": "Own-tweets bench 2 tweet 2", "author_username": "OwnTweets_2", "created_at": "2026-04-14T07:27:57.222548Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "4735287fdf324211ae88d10dd7228a01", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "fd7eb0c9c14c40888b810d508c9e9181", "content": "Own-tweets bench 2 tweet 2", "author_username": "OwnTweets_2", "created_at": "2026-04-14T07:27:57.222548Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "25a692a60ef2496ab86c3d2289cb5ec6", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "fd7eb0c9c14c40888b810d508c9e9181", "content": "Own-tweets bench 2 tweet 2", "author_username": "OwnTweets_2", "created_at": "2026-04-14T07:27:57.222548Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "d4b59801cade426482619f55602187e0", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "fd7eb0c9c14c40888b810d508c9e9181", "content": "Own-tweets bench 2 tweet 2", "author_username": "OwnTweets_2", "created_at": "2026-04-14T07:27:57.222548Z", "likes": [], "comments": []}, {"id": Handling connection for 8080
+Handling connection for 8080
+
+  median=257.488ms  mean=257.941ms  min=255.665ms
+
+[4/5] fan_out=200 tweets=40 channels=160 selectivity=20.0%
+  Creating 40 tweets + 160 channels...
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "3d28d0a98ba64f43b54c606de62abbcb", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "a3bed13e9a2845a28d0cd044e49a60c3", "content": "Own-tweets bench 3 tweet 6", "author_username": "OwnTweets_3", "created_at": "2026-04-14T07:28:49.847029Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "cd33b6d75a084e91a3cf9511a7e167db", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "a3bed13e9a2845a28d0cd044e49a60c3", "content": "Own-tweets bench 3 tweet 6", "author_username": "OwnTweets_3", "created_at": "2026-04-14T07:28:49.847029Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "9235e73c11fe4dee89ab1c579f724c9c", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "a3bed13e9a2845a28d0cd044e49a60c3", "content": "Own-tweets bench 3 tweet 6", "author_username": "OwnTweets_3", "created_at": "2026-04-14T07:28:49.847029Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "a5e3000c68e3482ba5868db75d7cfc8f", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "a3bed13e9a2845a28d0cd044e49a60c3", "content": "Own-tweets bench 3 tweet 6", "author_username": "OwnTweets_3", "created_at": "2026-04-14T07:28:49.847029Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "d1cb7cd1de224c119de70d1128a6e9a8", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "a3bed13e9a2845a28d0cd044e49a60c3", "content": "Own-tweets bench 3 tweet 6", "author_username": "OwnTweets_3", "created_at": "2026-04-14T07:28:49.847029Z", "likes": [], "comments": []}, {"id": 
+  median=346.779ms  mean=346.516ms  min=343.170ms
+
+[5/5] fan_out=200 tweets=100 channels=100 selectivity=50.0%
+  Creating 100 tweets + 100 channels...
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "64a8dffca6bb4d9c83d014b8e7a4a289", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "1c5d27cb54bf49eea976f056c5265085", "content": "Own-tweets bench 4 tweet 6", "author_username": "OwnTweets_4", "created_at": "2026-04-14T07:30:01.293237Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "9519a28b1a7b4544ac843cb74e320659", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "1c5d27cb54bf49eea976f056c5265085", "content": "Own-tweets bench 4 tweet 6", "author_username": "OwnTweets_4", "created_at": "2026-04-14T07:30:01.293237Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "da32c9d37d344c718003c978e35a3536", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "1c5d27cb54bf49eea976f056c5265085", "content": "Own-tweets bench 4 tweet 6", "author_username": "OwnTweets_4", "created_at": "2026-04-14T07:30:01.293237Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "bbe04120a9a840e29f0ccb13db802fba", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "1c5d27cb54bf49eea976f056c5265085", "content": "Own-tweets bench 4 tweet 6", "author_username": "OwnTweets_4", "created_at": "2026-04-14T07:30:01.293237Z", "likes": [], "comments": []}, {"id": 
+  [debug] response keys: ['result', 'reports'] | result type: dict | reports[0] type: dict
+  [debug] first 400 chars: {"ok": true, "type": "response", "data": {"result": {"_jac_type": "load_own_tweets", "_jac_id": "77a86b619fc940149593ad97bbef10ce", "_jac_archetype": "walker", "reports": []}, "reports": [{"tweets": [{"id": "1c5d27cb54bf49eea976f056c5265085", "content": "Own-tweets bench 4 tweet 6", "author_username": "OwnTweets_4", "created_at": "2026-04-14T07:30:01.293237Z", "likes": [], "comments": []}, {"id": 
+  median=444.974ms  mean=445.505ms  min=443.095ms
+
+wrote /home/savini98/repos/littleX/overnight_runs/20260414_021902/jac_naive_sam_fair/results.csv
+[03:31:29] Wrote /home/savini98/repos/littleX/overnight_runs/20260414_021902/jac_naive_sam_fair/results.csv
+[03:31:29] 
+[03:31:29] ================================================================
+[03:31:29]   Done
+[03:31:29] ================================================================
+[03:31:29] Teardown
+pod "jaseci-6f8975c799-4lf4q" deleted
+pod "jaseci-code-server-5fccc4665-ljc8t" deleted
+pod "jaseci-ingress-nginx-58b678fd76-q4ml8" deleted
+pod "jaseci-mongodb-0" deleted
+pod "jaseci-redis-764d96f965-ml5d2" deleted
+service "jaseci-code-server" deleted
+service "jaseci-ingress-nginx-service" deleted
+service "jaseci-mongodb-service" deleted
+service "jaseci-redis-service" deleted
+service "jaseci-service" deleted
+service "kubernetes" deleted
+deployment.apps "jaseci" deleted
+deployment.apps "jaseci-code-server" deleted
+deployment.apps "jaseci-ingress-nginx" deleted
+deployment.apps "jaseci-redis" deleted
+replicaset.apps "jaseci-redis-764d96f965" deleted
+statefulset.apps "jaseci-mongodb" deleted
+horizontalpodautoscaler.autoscaling "jaseci-hpa" deleted
+persistentvolumeclaim "jaseci-code-pvc" deleted
+persistentvolumeclaim "jaseci-mongo-data-jaseci-mongodb-0" deleted
+configmap "jaseci-nginx-configuration" deleted
+configmap "jaseci-redis-config" deleted
+configmap "kube-root-ca.crt" deleted
+secret "jaseci-mongodb-secret" deleted
+secret "jaseci-redis-secret" deleted
+[03:32:11]   jac_filter_pushdown_fair: OK
+[03:32:11]   jac_naive_sam_fair: OK

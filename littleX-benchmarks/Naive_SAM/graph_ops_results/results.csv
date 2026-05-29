@@ -1,0 +1,13 @@
+operation,parameter,n,cold_median_ms,cold_mean_ms,warm_median_ms,warm_mean_ms
+get_profile,50 followers,50,11.8,11.9,7.2,7.2
+get_profile,200 followers,200,11.9,12.0,7.0,7.0
+get_profile,500 followers,500,12.0,12.0,8.2,8.5
+get_trending,100 tweets,100,24.2,24.2,13.3,13.3
+get_trending,500 tweets,500,24.0,24.1,13.1,13.2
+get_trending,1000 tweets,1000,23.6,23.8,13.9,14.1
+get_channels,10 channels,10,16.6,16.6,11.2,11.0
+get_channel_detail,10 channels (5 posts),10,15.5,15.7,9.0,9.0
+get_channels,50 channels,50,97.4,102.4,73.9,73.8
+get_channel_detail,50 channels (5 posts),50,53.1,53.4,29.3,29.2
+delete_tweet (regular),50 tweets,50,27.0,26.7,0,0
+delete_tweet (channel),20 channels x 10 tweets,200,110.2,113.8,0,0

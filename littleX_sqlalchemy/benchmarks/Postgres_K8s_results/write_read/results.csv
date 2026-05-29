@@ -1,0 +1,4 @@
+scenario,write_median_ms,read_median_ms,visibility_pct
+S1: Self write-read,9.0,8.4,100.0
+S2: Cross-user write-read,8.9,8.7,100.0
+S3: Follow-then-read,7.7,9.5,100

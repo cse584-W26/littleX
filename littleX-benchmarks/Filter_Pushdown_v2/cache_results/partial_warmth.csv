@@ -1,0 +1,4 @@
+scenario,overlap_pct,median_ms,mean_ms
+Cold (baseline),50.0,192.8,201.5
+Partial (50% overlap),50.0,222.7,223.9
+Warm (baseline),50.0,134.4,135.3

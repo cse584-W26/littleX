@@ -17,3 +17,7 @@ dist/
 .env
 .jac-preview.log
 .jac-ide-bashrc
+jaseci-enterprise/
+
+# local Claude/MCP tooling config (machine-specific absolute paths)
+.mcp.json
