@@ -1,5 +1,13 @@
 ## LittleX Benchmarking
 
+> **Note:** this directory has been trimmed to the scripts the *paper* uses
+> (`core.py`, `bench_evaluation.py`, `bench_own_tweets_selectivity.py`, `clear_data.py`,
+> the Neo4j DB-setup under `Neo4j/`, and `little_x_dataset.json`). The broader exploratory
+> suite (other `bench_*.py`, `run_all.py`, chart generators, per-backend result sets) now
+> lives in `../archive/benchmarks_exploratory/`. For the reproduction workflow see
+> [`../docs/REPRODUCING.md`](../docs/REPRODUCING.md). The descriptions below cover the full
+> historical suite.
+
 Benchmarking suite for the LittleX backend, including topology index evaluation for graph query optimization.
 
 Only depends on the `requests` and `matplotlib` libraries.

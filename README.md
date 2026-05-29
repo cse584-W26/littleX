@@ -13,12 +13,52 @@ step-by-step, gotcha-aware runbook:
 
 The full research framing is in [`docs/`](docs/);
 [`docs/EVALUATION_ANALYSIS.md`](docs/EVALUATION_ANALYSIS.md) additionally documents an
-*exploratory* 12-chart superset (rendered by `generate_comparison_charts_v2.py`).
+*exploratory* 12-chart superset (data + generator now under
+[`archive/benchmarks_exploratory/`](archive/benchmarks_exploratory/)).
 
 > **New here? Read in this order:** [`docs/RESEARCH_OVERVIEW.md`](docs/RESEARCH_OVERVIEW.md)
 > (thesis & layout) → [`docs/BENCHMARK_SCENARIOS_EXPLAINED.md`](docs/BENCHMARK_SCENARIOS_EXPLAINED.md)
 > (vocabulary: fan-out, selectivity, cold/warm) → [`docs/EVALUATION_ANALYSIS.md`](docs/EVALUATION_ANALYSIS.md)
 > (the 12 charts + threats to validity).
+
+---
+
+## Paper figures
+
+The three result figures from the paper, with their source data. Full data + plot scripts
+are in [`results/`](results/); reproduction steps are in [`docs/REPRODUCING.md`](docs/REPRODUCING.md).
+
+### Figure 4 — Developer burden (LOC vs DBLOC)
+
+![Figure 4 — LittleX LOC vs DBLOC by framework](results/fig4_developer_burden/loc_dbloc_refactored.png)
+
+Data (LOC/DBLOC per framework) is defined in
+[`results/fig4_developer_burden/plot_loc_dbloc.py`](results/fig4_developer_burden/plot_loc_dbloc.py)
+— `SLOC=[135,268,408,379]`, `DBLOC=[30,137,243,257]` for `[Jac, Neo4j, Hand-Tuned PG, SQLAlchemy]`.
+
+### Figure 5 — Fan-out sweep @ 5% selectivity
+
+![Figure 5 — Fan-out sweep at 5% selectivity](results/fig5_fan_out_sweep/fan_out_sweep.png)
+
+Source CSVs:
+[Jac GTI+FP](results/fig5_fan_out_sweep/jac_filter_pushdown/results.csv) ·
+[Neo4j](results/fig5_fan_out_sweep/neo4j_http/results.csv) ·
+[Hand-Tuned PG](results/fig5_fan_out_sweep/pg_handtuned/results.csv) ·
+[SQLAlchemy](results/fig5_fan_out_sweep/sqlalchemy_pure/results.csv)
+
+### Figure 6 — Selectivity sweep @ fan_out=1000
+
+![Figure 6 — Selectivity sweep at fan_out=1000](results/fig6_selectivity_sweep/selectivity_sweep_fanout1000.png)
+
+Source CSVs:
+[Jac GTI+FP](results/fig6_selectivity_sweep/jac_filter_pushdown/results.csv) ·
+[Neo4j](results/fig6_selectivity_sweep/neo4j/neo4j_results.csv) ·
+[Hand-Tuned PG](results/fig6_selectivity_sweep/pg_handtuned/results.csv) ·
+[SQLAlchemy](results/fig6_selectivity_sweep/sqlalchemy_pure/results.csv)
+
+> Fresh from-scratch reproductions of the Jac GTI+FP curves (matching the committed data
+> within run-to-run noise) are in
+> [`results/reproduced_jac_20260529/`](results/reproduced_jac_20260529/).
 
 ---
 
@@ -36,15 +76,13 @@ littleX/
 │   ├── CROSS_IMPLEMENTATION_ANALYSIS.md   numeric cross-backend comparison
 │   └── DEVELOPER_BURDEN_EVALUATION.md     code-effort (DBLOC/SLOC) analysis
 │
-├── littleX-benchmarks/            ← benchmark HARNESS (run against any backend)
-│   ├── run_all.py                   orchestrates the 8 benchmark scripts
+├── littleX-benchmarks/            ← benchmark HARNESS (trimmed to the paper's path)
 │   ├── core.py                      HTTP API wrapper + timers
-│   ├── bench_*.py                   individual benchmarks
-│   ├── little_x_dataset.json        canonical seed dataset (~5k users, 15k tweets…)
-│   ├── generate_comparison_charts_v2.py   ← regenerates all 12 report charts
-│   ├── comparison_charts_v2/        the 12 rendered chart PNGs (01..12)
-│   ├── Naive_SAM/ New_SAM/ Filter_Pushdown/   per-backend RESULT CSVs (Jac variants)
-│   └── Neo4j/                       Neo4j baseline code + result CSVs
+│   ├── bench_evaluation.py          Jac Fig 5/6 sweeps (bench_feed walker, GTI on/off)
+│   ├── bench_own_tweets_selectivity.py   SQL/Neo4j Fig 5/6 sweeps (load_own_tweets)
+│   ├── clear_data.py                state reset helper
+│   ├── little_x_dataset.json        canonical seed dataset (only for bulk import / --seed)
+│   └── Neo4j/                       Neo4j DB deploy + schema/init (deploy/teardown, k8s/)
 │
 ├── littleX_FULLSTACK/             ← Jac graph reference impl (system under test)
 ├── littleX_sqlalchemy/            ← Flask + SQLAlchemy/Postgres baseline (+ result CSVs)
@@ -79,64 +117,21 @@ Each baseline directory has its own `requirements.txt` / `pyproject.toml` / `jac
 
 ---
 
-## Reproducing the 12 report charts
+## Reproducing the paper's figures
 
-The 12 charts in [`docs/EVALUATION_ANALYSIS.md`](docs/EVALUATION_ANALYSIS.md) are rendered by
-**one script** that reads committed result CSVs — **no servers or re-benchmarking required**:
+See the step-by-step guide: **[`docs/REPRODUCING.md`](docs/REPRODUCING.md)**.
 
-```bash
-cd littleX-benchmarks
-python generate_comparison_charts_v2.py     # writes comparison_charts_v2/01..12_*.png
-```
+- **Render the figures from committed data** (no servers): the Fig 4/5/6 data + plot scripts
+  live in [`results/`](results/) — e.g. `cd results/fig4_developer_burden && python plot_loc_dbloc.py`,
+  or `cd results/fig5_fan_out_sweep && python compare.py`.
+- **Re-run a backend from scratch:** deploy it, then run `bench_evaluation.py` (Jac) or
+  `bench_own_tweets_selectivity.py` (SQL/Neo4j) from `littleX-benchmarks/` — full commands and
+  gotchas in the guide. The Jac GTI+FP path is verified end-to-end.
 
-It reads from six committed result roots (all present in this repo):
-
-| Source root | Backend(s) |
-|---|---|
-| `littleX-benchmarks/Naive_SAM/`        | Jac — pre-pushdown |
-| `littleX-benchmarks/New_SAM/`          | Jac — post-pushdown (topology index) |
-| `littleX-benchmarks/Filter_Pushdown/`  | Jac — filter-pushdown variant |
-| `littleX-benchmarks/Neo4j/neo4j_*_results/` | Neo4j |
-| `littleX_sqlalchemy/benchmarks/Postgres_K8s_results/` | SQLAlchemy/Postgres |
-| `littleX_postgres_handtuned/benchmarks/Postgres_handtuned_K8s_results/` | hand-tuned Postgres |
-
-Chart → source-subdir mapping (each backend root contains these per-benchmark folders):
-
-| Chart | Reads from (subdir under each backend root) |
-|---|---|
-| 01 Selectivity Sweep, 02 Fan-Out, 10 Extreme | `eval_results_run1/` · `evaluation/` |
-| 03 Archetype Sweep                  | `archetype_results/` · `archetypes/` |
-| 04 Concurrent RO, 05 Concurrent Mixed | `concurrent_results/` · `concurrent/` |
-| 06 Write-Then-Read                  | `write_read_results/` · `write_read/` |
-| 07 Graph Ops (6-panel)              | `graph_ops_results/` · `graph_ops/` |
-| 08 Search Selectivity               | `search_results/` · `search/` |
-| 09 Cache Behavior                   | `cache_results/` · `cache/` |
-| 11 Scorecard                        | aggregates all of the above |
-| 12 Filter Pushdown                  | `filter_pushdown_results/` · `filter_pushdown/` |
-
-> **Known gap — Chart 12:** `Naive_SAM` and `New_SAM` have no `filter_pushdown_results/`
-> CSV, so those two curves are absent from Chart 12. The generator handles this gracefully
-> (the chart still renders for the remaining backends). Re-run `bench_filter_pushdown.py`
-> against those two Jac builds to fill them in.
-
-### Re-running a benchmark from scratch (optional)
-
-To regenerate the *raw CSVs* (not just the charts), bring up a backend and run the harness:
-
-```bash
-# 1) deploy/start a backend (e.g. the Jac system under test)
-cd littleX_FULLSTACK && ./deploy.sh            # or: jac start main.jac
-
-# 2) point the harness at it; results land under <tag>/<bench>_results/
-cd ../littleX-benchmarks
-python run_all.py -u http://localhost:8080 --tag my_run
-
-# 3) move/copy the relevant CSVs into the matching backend result root, then re-render
-python generate_comparison_charts_v2.py
-```
-
-The seed dataset is `littleX-benchmarks/little_x_dataset.json`, imported via the
-`POST /walker/import_data` endpoint (users are created first via `/user/register`).
+> The broader **exploratory 12-chart suite** (the other `bench_*.py`, `run_all.py`,
+> `generate_comparison_charts*.py`, and the per-backend `Naive_SAM/New_SAM/Filter_Pushdown/…`
+> result sets) is **not** part of the paper and has been moved to
+> [`archive/benchmarks_exploratory/`](archive/benchmarks_exploratory/).
 
 ---
 
