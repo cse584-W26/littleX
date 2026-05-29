@@ -1,5 +1,0 @@
-operation,parameter,n,median_ms,mean_ms
-get_profile,50 followers,50,24.6,24.5
-get_profile,200 followers,200,65.9,66.1
-get_profile,500 followers,500,175.2,175.2
-delete_tweet,50 tweets,50,167.2,167.1

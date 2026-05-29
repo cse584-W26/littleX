@@ -176,7 +176,6 @@ abstraction is free; losses are where the abstraction still has a tax to pay.
 |---|---|
 | [`../littleX_FULLSTACK/`](../littleX_FULLSTACK/) | Jac reference implementation (Naive SAM / New SAM / Filter Pushdown builds) — the system under test. Deployed on Kubernetes via `deploy.sh`. |
 | [`../littleX_sqlalchemy/`](../littleX_sqlalchemy/) | SQLAlchemy baseline with the same API surface as `littleX_FULLSTACK`. Deployed in-cluster via [`deploy_sqlalchemy_k8s.sh`](../littleX_sqlalchemy/deploy_sqlalchemy_k8s.sh). |
-| [`../littleX_sqlalchemy_jac/`](../littleX_sqlalchemy_jac/) | Jac-side benchmark drivers for the SQLAlchemy backend. |
 | [`../littleX-benchmarks/`](../littleX-benchmarks/) | Benchmark harness — `bench_evaluation.py`, `bench_filter_pushdown.py`, `bench_archetypes.py`, `bench_concurrent.py`, `bench_write_read.py`, `bench_graph_ops.py`, `bench_search.py`, `bench_cache.py`. Per-backend result folders: `Naive_SAM/`, `New_SAM/`, `Filter_Pushdown/`, `Neo4j/`. |
 | [`../littleX-benchmarks/generate_comparison_charts_v2.py`](../littleX-benchmarks/generate_comparison_charts_v2.py) | **Canonical chart generator** — regenerates all 12 charts in [EVALUATION_ANALYSIS.md](EVALUATION_ANALYSIS.md) into `comparison_charts_v2/`. |
 | [`../littleX-benchmarks/Neo4j/`](../littleX-benchmarks/Neo4j/) | Neo4j baseline — schema, init, and one-to-one ports of the Jac benchmarks. Deployed in-cluster via [`deploy_neo4j_k8s.sh`](../littleX-benchmarks/Neo4j/deploy_neo4j_k8s.sh). |

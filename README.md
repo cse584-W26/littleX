@@ -1,13 +1,19 @@
 # LittleX — Graph-Native Runtime vs. Conventional Backends (Benchmark Suite)
 
 This repository benchmarks the **Jac graph runtime** (with its topology index + filter
-pushdown) against conventional backends — SQLAlchemy/Postgres, hand-tuned Postgres,
-Neo4j, and MongoDB — all implementing the **same** social-app API (LittleX).
+pushdown) against three conventional backends — SQLAlchemy/Postgres, hand-tuned Postgres,
+and Neo4j — all implementing the **same** social-app API (LittleX).
 
-The full research framing and findings are in [`docs/`](docs/). The headline results —
-**12 charts** — are documented chart-by-chart in
-[`docs/EVALUATION_ANALYSIS.md`](docs/EVALUATION_ANALYSIS.md) and are fully reproducible
-from this repo (see [Reproducing the charts](#reproducing-the-12-report-charts) below).
+**The paper's results are three figures** — Fig 4 (developer burden, LOC/DBLOC), Fig 5
+(fan-out sweep @ 5% selectivity), and Fig 6 (selectivity sweep @ fan_out=1000). To
+reproduce them **from scratch (deploy each baseline + run the sweeps)**, follow the
+step-by-step, gotcha-aware runbook:
+
+### 👉 [`docs/REPRODUCING.md`](docs/REPRODUCING.md) — from-scratch reproduction guide
+
+The full research framing is in [`docs/`](docs/);
+[`docs/EVALUATION_ANALYSIS.md`](docs/EVALUATION_ANALYSIS.md) additionally documents an
+*exploratory* 12-chart superset (rendered by `generate_comparison_charts_v2.py`).
 
 > **New here? Read in this order:** [`docs/RESEARCH_OVERVIEW.md`](docs/RESEARCH_OVERVIEW.md)
 > (thesis & layout) → [`docs/BENCHMARK_SCENARIOS_EXPLAINED.md`](docs/BENCHMARK_SCENARIOS_EXPLAINED.md)
@@ -43,10 +49,9 @@ littleX/
 ├── littleX_FULLSTACK/             ← Jac graph reference impl (system under test)
 ├── littleX_sqlalchemy/            ← Flask + SQLAlchemy/Postgres baseline (+ result CSVs)
 ├── littleX_postgres_handtuned/    ← Flask + raw psycopg hand-tuned SQL baseline (+ CSVs)
-├── littleX_sqlalchemy_jac/        ← Jac wrapper over SQLAlchemy models
-├── littleX_mongo/                 ← Flask + MongoDB baseline
 ├── littleX_neo4j_http/            ← FastAPI HTTP wrapper over Neo4j (latency-fair)
 │
+├── results/                      ← the paper's Fig 4/5/6 data + plot scripts (see results/README.md)
 └── archive/                       ← superseded/exploratory material (see archive/README.md)
                                       NOT needed to reproduce the report; kept for provenance
 ```
@@ -67,10 +72,8 @@ walker endpoints `load_feed`, `create_tweet`, `follow_user`, `like_tweet`, `get_
 | [`littleX_FULLSTACK/`](littleX_FULLSTACK/) | Jac graph runtime (system under test) | `jac start main.jac` | `./deploy.sh` |
 | [`littleX_sqlalchemy/`](littleX_sqlalchemy/) | Flask + SQLAlchemy (SQLite dev / Postgres) | `flask --app src run` (or `./run_with_postgres.sh`) | `./deploy_sqlalchemy_k8s.sh` |
 | [`littleX_postgres_handtuned/`](littleX_postgres_handtuned/) | Flask + raw psycopg, hand-tuned SQL | — | `./deploy_handtuned_k8s.sh` |
-| [`littleX_sqlalchemy_jac/`](littleX_sqlalchemy_jac/) | Jac endpoints over SQLAlchemy models | `jac start main.jac` | `./deploy.sh` |
-| [`littleX_mongo/`](littleX_mongo/) | Flask + PyMongo | `flask --app src run` | `k8s/manifest.yaml` |
-| [`littleX_neo4j_http/`](littleX_neo4j_http/) | FastAPI HTTP wrapper over Neo4j | — | `./deploy.sh` (Neo4j pod must exist) |
-| Neo4j (native) | bolt driver, ports of the Jac benches | see [`littleX-benchmarks/Neo4j/README.md`](littleX-benchmarks/Neo4j/README.md) | `littleX-benchmarks/Neo4j/deploy_neo4j_k8s.sh` |
+| [`littleX_neo4j_http/`](littleX_neo4j_http/) | FastAPI HTTP wrapper over Neo4j-over-Bolt (the paper's Neo4j curve) | — | `./deploy.sh` (Neo4j pod must exist) |
+| Neo4j DB | the Neo4j 5 pod + schema/init the wrapper talks to | — | `littleX-benchmarks/Neo4j/deploy_neo4j_k8s.sh` |
 
 Each baseline directory has its own `requirements.txt` / `pyproject.toml` / `jac.toml`.
 

@@ -34,14 +34,14 @@ os.makedirs(args.output, exist_ok=True)
 # Test configurations: (fan_out, n_tweets, n_channels)
 # selectivity = n_tweets / fan_out
 CONFIGS = [
-    # Selectivity sweep at fan_out=1000 — 7 points (2,5,10,20,30,50,75%).
-    (1000, 20,  980),
-    (1000, 50,  950),
-    (1000, 100, 900),
-    (1000, 200, 800),
-    (1000, 300, 700),
-    (1000, 500, 500),
-    (1000, 750, 250),
+    # Fan-out sweep at ~5% selectivity — 7 points (paper Fig 5).
+    (50,   3,  47),
+    (100,  5,  95),
+    (200,  10, 190),
+    (400,  20, 380),
+    (500,  25, 475),
+    (750,  38, 712),
+    (1000, 50, 950),
 ]
 
 # Deduplicate configs
@@ -59,8 +59,8 @@ results = []
 
 def setup_user(user_idx, n_tweets, n_channels):
     """Create a user with n_tweets tweets and n_channels channels."""
-    email = f'eval_{user_idx}@bench.com'
-    username = f'EvalUser_{user_idx}'
+    email = f'eval_{os.environ.get("BENCH_TAG", "")}{user_idx}@bench.com'
+    username = f'EvalUser_{os.environ.get("BENCH_TAG", "")}{user_idx}'
     api.create_user(email, PASSWORD, username)
 
     for i in range(n_tweets):
